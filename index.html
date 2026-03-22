@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김호준 - 생명공학 연구원</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 커스텀 애니메이션 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+    }
+
+    /* 부드러운 스크롤 */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 네비게이션 고정 */
+    nav {
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(12, 28, 56, 0.9));
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+    }
+
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #3b82f6, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* 스킬 배지 호버 효과 */
+    .skill-badge {
+      transition: all 0.3s ease;
+    }
+
+    .skill-badge:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3);
+    }
+
+    /* 프로젝트 카드 호버 효과 */
+    .project-card {
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+    }
+
+    /* 링크 호버 효과 */
+    a {
+      transition: color 0.3s ease;
+    }
+
+    /* 연락처 카드 호버 */
+    .contact-card {
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(16, 185, 129, 0.05));
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+  <!-- 네비게이션 -->
+  <nav class="fixed w-full top-0 z-50 border-b border-blue-500 border-opacity-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#home" class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text text-transparent hover:from-blue-400 hover:to-green-400 transition">KHJ</a>
+        <div class="hidden md:flex space-x-8">
+          <a href="#about" class="nav-link text-gray-300 hover:text-blue-400 transition">소개</a>
+          <a href="#skills" class="nav-link text-gray-300 hover:text-blue-400 transition">기술</a>
+          <a href="#projects" class="nav-link text-gray-300 hover:text-blue-400 transition">프로젝트</a>
+          <a href="#contact" class="nav-link text-gray-300 hover:text-blue-400 transition">연락</a>
+        </div>
+        <!-- 모바일 메뉴 토글 -->
+        <button id="menuBtn" class="md:hidden text-blue-400 hover:text-blue-300">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+      <!-- 모바일 메뉴 -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-gray-800 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900">
+        <a href="#about" class="block py-3 px-2 hover:text-blue-400 hover:bg-blue-400 hover:bg-opacity-5 rounded transition">소개</a>
+        <a href="#skills" class="block py-3 px-2 hover:text-blue-400 hover:bg-blue-400 hover:bg-opacity-5 rounded transition">기술</a>
+        <a href="#projects" class="block py-3 px-2 hover:text-blue-400 hover:bg-blue-400 hover:bg-opacity-5 rounded transition">프로젝트</a>
+        <a href="#contact" class="block py-3 px-2 hover:text-blue-400 hover:bg-blue-400 hover:bg-opacity-5 rounded transition">연락</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 히어로 섹션 -->
+  <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-gray-800">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="fade-in-up visible">
+        <h1 class="text-5xl sm:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-500 to-green-400 bg-clip-text text-transparent">
+          김호준
+        </h1>
+      </div>
+      <div class="fade-in-up" style="animation-delay: 0.2s;">
+        <p class="text-2xl sm:text-3xl text-blue-400 mb-4">생명공학 연구원</p>
+      </div>
+      <div class="fade-in-up max-w-2xl mx-auto mb-8" style="animation-delay: 0.4s;">
+        <p class="text-lg text-gray-300">
+          생명공학을 연구하는 대학원생입니다. 유전체 분석과 분자생물학에 관심이 많으며, 데이터 기반의 생명과학 연구를 지향합니다. 더 나은 세상을 위한 바이오테크 혁신을 목표로 공부하고 있습니다.
+        </p>
+      </div>
+      <div class="fade-in-up flex flex-col sm:flex-row justify-center gap-4" style="animation-delay: 0.6s;">
+        <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 rounded-lg font-semibold shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+          프로젝트 보기
+        </a>
+        <a href="#contact" class="px-8 py-3 border-2 border-blue-500 hover:bg-blue-500 hover:bg-opacity-10 rounded-lg font-semibold transition">
+          연락하기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 소개 섹션 -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">소개</h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- 프로필 아이콘 -->
+        <div class="flex justify-center fade-in-up">
+          <div class="w-48 h-48 bg-gradient-to-br from-blue-500 via-purple-500 to-green-500 rounded-full flex items-center justify-center shadow-2xl">
+            <svg class="w-32 h-32 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+          </div>
+        </div>
+        <!-- 소개 텍스트 -->
+        <div class="fade-in-up">
+          <h3 class="text-2xl font-bold mb-4 text-blue-400">생명과학 연구자</h3>
+          <p class="text-gray-300 mb-4 leading-relaxed">
+            저는 분자생물학과 생물정보학의 교차점에서 생명의 신비를 풀어가고 있습니다. 유전체 데이터 분석, CRISPR 기술, 그리고 머신러닝을 활용한 생명공학 연구에 열정을 가지고 있습니다.
+          </p>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            세포 수준의 이해에서 시작하여 전체 생명계를 아우르는 통합적인 연구를 지향하며, 학술 논문 발표와 실제 바이오테크 프로젝트에 참여하고 있습니다.
+          </p>
+          <ul class="space-y-2 text-gray-300">
+            <li class="flex items-center">
+              <span class="text-blue-400 mr-3">✓</span>
+              유전체 분석 및 시퀀싱 기술
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-400 mr-3">✓</span>
+              분자생물학 및 세포생물학
+            </li>
+            <li class="flex items-center">
+              <span class="text-purple-400 mr-3">✓</span>
+              데이터 기반 생물정보학 연구
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기술 스택 섹션 -->
+  <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-800 bg-opacity-50">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">기술 스택</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700">
+          <div class="text-3xl mb-2">🐍</div>
+          <p class="font-semibold">Python</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.1s;">
+          <div class="text-3xl mb-2">📊</div>
+          <p class="font-semibold">R</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.2s;">
+          <div class="text-3xl mb-2">🔬</div>
+          <p class="font-semibold">MATLAB</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.3s;">
+          <div class="text-3xl mb-2">🧬</div>
+          <p class="font-semibold">Bioinformatics</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.4s;">
+          <div class="text-3xl mb-2">🧪</div>
+          <p class="font-semibold">DNA Sequencing</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.5s;">
+          <div class="text-3xl mb-2">✂️</div>
+          <p class="font-semibold">CRISPR</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.6s;">
+          <div class="text-3xl mb-2">🤖</div>
+          <p class="font-semibold">Machine Learning</p>
+        </div>
+        <div class="skill-badge fade-in-up bg-gray-800 p-4 rounded-lg text-center hover:border-blue-500 border border-gray-700" style="animation-delay: 0.7s;">
+          <div class="text-3xl mb-2">📈</div>
+          <p class="font-semibold">Data Analysis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 프로젝트 섹션 -->
+  <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center">프로젝트</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 프로젝트 1 -->
+        <div class="project-card fade-in-up bg-gray-800 rounded-lg overflow-hidden border border-gray-700 hover:border-blue-500">
+          <div class="h-48 bg-gradient-to-br from-blue-600 to-cyan-700 flex items-center justify-center">
+            <svg class="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">유전체 분석 파이프라인</h3>
+            <p class="text-gray-400 mb-4">
+              Python 기반 NGS(차세대 시퀀싱) 데이터 처리 자동화 파이프라인. 품질 관리부터 변이 검출까지 전체 프로세스를 자동화합니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">Python</span>
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">Bioinformatics</span>
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">NGS</span>
+            </div>
+            <a href="https://github.com" class="text-blue-400 hover:text-blue-300 font-semibold">GitHub →</a>
+          </div>
+        </div>
+
+        <!-- 프로젝트 2 -->
+        <div class="project-card fade-in-up bg-gray-800 rounded-lg overflow-hidden border border-gray-700 hover:border-blue-500" style="animation-delay: 0.2s;">
+          <div class="h-48 bg-gradient-to-br from-purple-600 to-green-700 flex items-center justify-center">
+            <svg class="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5a4 4 0 100-8 4 4 0 000 8z"></path>
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">CRISPR 표적 예측 모델</h3>
+            <p class="text-gray-400 mb-4">
+              머신러닝을 활용한 CRISPR-Cas9 표적 효율 예측 모델. 다양한 게놈 서열에서 최적의 가이드 RNA를 선택합니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">Machine Learning</span>
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">CRISPR</span>
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">TensorFlow</span>
+            </div>
+            <a href="https://github.com" class="text-blue-400 hover:text-blue-300 font-semibold">GitHub →</a>
+          </div>
+        </div>
+
+        <!-- 프로젝트 3 -->
+        <div class="project-card fade-in-up bg-gray-800 rounded-lg overflow-hidden border border-gray-700 hover:border-blue-500" style="animation-delay: 0.4s;">
+          <div class="h-48 bg-gradient-to-br from-green-600 to-teal-700 flex items-center justify-center">
+            <svg class="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">생물 데이터 시각화 도구</h3>
+            <p class="text-gray-400 mb-4">
+              R/ggplot2 기반 단백질 발현 데이터 시각화 라이브러리. 히트맵, 유전자 발현 프로파일, 경로 분석 등을 지원합니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">R</span>
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">ggplot2</span>
+              <span class="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm">Data Viz</span>
+            </div>
+            <a href="https://github.com" class="text-blue-400 hover:text-blue-300 font-semibold">GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 연락처 섹션 -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-800 bg-opacity-50">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-8">연락하기</h2>
+      <p class="text-lg text-gray-300 mb-12">
+        프로젝트 협력, 연구 제안, 또는 단순한 의견 교환 등 언제든지 연락 주세요!
+      </p>
+      <div class="flex flex-col md:flex-row justify-center gap-8">
+        <!-- 이메일 -->
+        <a href="mailto:hojoon.kim@university.ac.kr" class="contact-card fade-in-up flex items-center justify-center gap-4 p-6 bg-gray-900 rounded-lg border border-gray-700 hover:border-blue-500">
+          <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <div class="text-left">
+            <p class="text-sm text-gray-400">이메일</p>
+            <p class="text-lg font-semibold">hojoon.kim@university.ac.kr</p>
+          </div>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/hojoonkim" class="contact-card fade-in-up flex items-center justify-center gap-4 p-6 bg-gray-900 rounded-lg border border-gray-700 hover:border-blue-500" style="animation-delay: 0.2s;">
+          <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          <div class="text-left">
+            <p class="text-sm text-gray-400">GitHub</p>
+            <p class="text-lg font-semibold">github.com/hojoonkim</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-gray-900 border-t border-gray-800 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto text-center text-gray-400">
+      <p>&copy; 2024 김호준. 모든 권리 보유.</p>
+      <p class="text-sm mt-2">이 사이트는 HTML, CSS, JavaScript로 제작되었습니다.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 모바일 메뉴 토글
+    document.getElementById('menuBtn').addEventListener('click', function() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    // 모바일 메뉴 링크 클릭 시 닫기
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Intersection Observer를 사용한 스크롤 애니메이션
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // 모든 fade-in-up 요소를 옵저빙
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
